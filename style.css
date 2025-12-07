@@ -1,0 +1,585 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Sarmoya Books ranglari */
+    --beige: #f4e9d8;
+    --wood: #d5b897;
+    --soft-white: #faf8f4;
+    
+    /* Dark Psychology aksentlari */
+    --black: #1a1a1a;
+    --dark-purple: #2b1e2e;
+    --gold: #b68b3d;
+    
+    /* Sarmoya Books brand rangi */
+    --sarmoya-blue: #0066cc;
+    
+    /* Matn ranglari */
+    --text-dark: #333;
+    --text-light: #f4e9d8;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--soft-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Site Header with Sarmoya Books Brand */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(250, 248, 244, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(213, 184, 151, 0.3);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+}
+
+.brand-bookmarks {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bookmark {
+    width: 35px;
+    height: 8px;
+    background: var(--sarmoya-blue);
+    border-radius: 3px;
+    position: relative;
+}
+
+.bookmark:first-child {
+    margin-left: 5px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.brand-main {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--sarmoya-blue);
+    letter-spacing: 2px;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 102, 204, 0.2);
+}
+
+.brand-sub {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--sarmoya-blue);
+    letter-spacing: 1px;
+    font-family: 'Inter', sans-serif;
+    text-transform: lowercase;
+    margin-top: -5px;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+    background: 
+        linear-gradient(rgba(26, 26, 26, 0.15), rgba(26, 26, 26, 0.15)),
+        repeating-linear-gradient(
+            45deg,
+            var(--wood) 0px,
+            var(--beige) 2px,
+            var(--wood) 4px,
+            var(--beige) 6px
+        );
+    background-size: 200% 200%;
+    z-index: 1;
+    padding: 40px 20px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(26, 26, 26, 0.1) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+}
+
+.book-cover-hero {
+    width: 200px;
+    height: 300px;
+    margin: 0 auto 40px;
+    background: var(--dark-purple);
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(26, 26, 26, 0.3);
+    position: relative;
+    border: 3px solid var(--gold);
+    overflow: hidden;
+}
+
+.book-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+}
+
+.gold-line {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 3px;
+    background: var(--gold);
+    box-shadow: 0 0 10px rgba(182, 139, 61, 0.5);
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--dark-purple);
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    color: var(--gold);
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* About Book Section */
+.about-book {
+    position: relative;
+    padding: 100px 0;
+    background: var(--soft-white);
+    z-index: 2;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.book-cover {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 2/3;
+    background: var(--dark-purple);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(26, 26, 26, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--wood);
+    overflow: hidden;
+}
+
+.book-cover-img-large {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 7px;
+    display: block;
+}
+
+.book-shadow {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 20px;
+    background: rgba(182, 139, 61, 0.2);
+    border-radius: 50%;
+    filter: blur(20px);
+}
+
+.about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: var(--dark-purple);
+    font-weight: 700;
+}
+
+.about-text p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.highlight-text {
+    font-weight: 600;
+    color: var(--dark-purple);
+    font-size: 1.2rem;
+}
+
+/* Why Read Section */
+.why-read {
+    padding: 100px 0;
+    background: var(--beige);
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 60px;
+    color: var(--dark-purple);
+    font-weight: 700;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.benefit-card {
+    background: var(--soft-white);
+    padding: 35px;
+    border-radius: 8px;
+    border: 2px solid var(--wood);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--gold);
+}
+
+.benefit-card:hover::before {
+    opacity: 1;
+}
+
+.benefit-icon {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.benefit-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--dark-purple);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.why-conclusion {
+    text-align: center;
+    font-size: 1.3rem;
+    color: var(--dark-purple);
+    font-style: italic;
+    font-weight: 500;
+    margin-top: 40px;
+}
+
+/* Topics Section */
+.topics {
+    padding: 100px 0;
+    background: var(--soft-white);
+}
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.topic-card {
+    background: var(--beige);
+    padding: 40px;
+    border-radius: 8px;
+    border-top: 3px solid var(--gold);
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.topic-gold-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 8px 8px 0 0;
+}
+
+.topic-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--dark-purple);
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.topic-card p {
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Quotes Section */
+.quotes {
+    padding: 100px 0;
+    background: var(--dark-purple);
+}
+
+.quotes .section-title {
+    color: var(--text-light);
+}
+
+.quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.quote-card {
+    background: rgba(244, 233, 216, 0.1);
+    padding: 40px;
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    position: relative;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.quote-card:hover {
+    transform: translateX(10px);
+    background: rgba(244, 233, 216, 0.15);
+}
+
+.quote-mark {
+    font-size: 4rem;
+    color: var(--gold);
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    opacity: 0.4;
+    font-weight: bold;
+}
+
+.quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Who Is It For Section */
+.who-for {
+    padding: 100px 0;
+    background: var(--beige);
+}
+
+.who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.who-card {
+    background: var(--soft-white);
+    padding: 40px 30px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid var(--wood);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.who-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.who-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--dark-purple);
+    font-weight: 600;
+}
+
+/* Final CTA Section */
+.final-cta {
+    padding: 120px 0;
+    background: 
+        linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.7)),
+        repeating-linear-gradient(
+            45deg,
+            var(--wood) 0px,
+            var(--beige) 2px,
+            var(--wood) 4px,
+            var(--beige) 6px
+        );
+    background-size: 200% 200%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.final-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: 40px;
+    color: var(--text-light);
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.cta-button {
+    background: var(--black);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 20px 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+.cta-button:hover {
+    background: var(--gold);
+    color: var(--black);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(182, 139, 61, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 15px 0;
+    }
+
+    .brand-main {
+        font-size: 1.8rem;
+    }
+
+    .brand-sub {
+        font-size: 1rem;
+    }
+
+    .bookmark {
+        width: 25px;
+        height: 6px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .book-cover {
+        margin: 0 auto;
+    }
+
+    .topics-grid,
+    .benefits-grid,
+    .quotes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .topic-card,
+    .benefit-card,
+    .quote-card {
+        padding: 25px;
+    }
+}
